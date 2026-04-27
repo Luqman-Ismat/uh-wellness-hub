@@ -24,8 +24,8 @@ const STEP2_QUESTIONS: Record<string, { q: string; opts: string[] }[]> = {
     { q: "Have you used CAPS before?",     opts: ["Yes", "No"] },
   ],
   physical: [
-    { q: "What do you need?",        opts: ["Routine care", "Mental health medication", "Dental", "Vision", "Pharmacy"] },
-    { q: "Do you have insurance?",   opts: ["Yes", "No", "Not sure"] },
+    { q: "What do you need?",       opts: ["Routine care", "Mental health medication", "Dental", "Vision", "Pharmacy"] },
+    { q: "Do you have insurance?",  opts: ["Yes", "No", "Not sure"] },
   ],
   fitness:  [{ q: "What are you looking for?", opts: ["Gym access", "Group classes", "Personal training", "Sports leagues"] }],
   basic:    [{ q: "What do you need help with?", opts: ["Food", "Clothing", "Housing", "Financial support", "Multiple things"] }],
@@ -111,13 +111,14 @@ function StepOne({ value, onSelect }: { value: string | null; onSelect: (id: str
       <div style={{ fontFamily: "var(--font-sans)", fontWeight: 800, fontSize: 11, letterSpacing: "0.14em", color: "var(--uh-red)", marginBottom: 12, textTransform: "uppercase" }}>
         Step 1
       </div>
-      <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 38, letterSpacing: "-0.02em", margin: "0 0 8px", lineHeight: 1.1, color: "var(--fg-1)" }}>
+      <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "clamp(24px, 5vw, 38px)", letterSpacing: "-0.02em", margin: "0 0 8px", lineHeight: 1.1, color: "var(--fg-1)" }}>
         What brings you here today?
       </h2>
-      <p style={{ fontSize: 16, color: "var(--fg-2)", margin: "0 0 32px" }}>
+      <p style={{ fontSize: 16, color: "var(--fg-2)", margin: "0 0 28px" }}>
         Pick the area you'd like support with. You can change this later.
       </p>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12 }}>
+      {/* grid-intake: 3 cols on desktop, 2 cols on mobile */}
+      <div className="grid-intake" style={{ gap: 12 }}>
         {STEP1_OPTIONS.map((o) => {
           const active = value === o.id;
           return (
@@ -132,21 +133,21 @@ function StepOne({ value, onSelect }: { value: string | null; onSelect: (id: str
                   ? "2px solid var(--uh-red)"
                   : "1px solid var(--border-strong)",
                 borderRadius: 8,
-                padding: "24px 16px",
+                padding: "20px 12px",
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",
-                gap: 12,
+                gap: 10,
                 cursor: "pointer",
                 transition: "all 180ms cubic-bezier(.16,1,.3,1)",
-                minHeight: 130,
+                minHeight: 110,
                 boxShadow: active ? "var(--shadow-brand)" : "none",
                 transform: active ? "translateY(-2px)" : "none",
               }}
             >
               <Icon
                 name={o.icon}
-                size={32}
+                size={28}
                 strokeWidth={1.5}
                 color={active ? "#fff" : o.highlight ? "var(--uh-red)" : "var(--fg-1)"}
               />
@@ -154,9 +155,10 @@ function StepOne({ value, onSelect }: { value: string | null; onSelect: (id: str
                 style={{
                   fontFamily: "var(--font-sans)",
                   fontWeight: 600,
-                  fontSize: 14,
+                  fontSize: 13,
                   textAlign: "center",
                   color: active ? "#fff" : "var(--fg-1)",
+                  lineHeight: 1.3,
                 }}
               >
                 {o.label}
@@ -185,16 +187,16 @@ function StepTwo({
       <div style={{ fontFamily: "var(--font-sans)", fontWeight: 800, fontSize: 11, letterSpacing: "0.14em", color: "var(--uh-red)", marginBottom: 12, textTransform: "uppercase" }}>
         Step 2
       </div>
-      <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 38, letterSpacing: "-0.02em", margin: "0 0 8px", lineHeight: 1.1, color: "var(--fg-1)" }}>
+      <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "clamp(24px, 5vw, 38px)", letterSpacing: "-0.02em", margin: "0 0 8px", lineHeight: 1.1, color: "var(--fg-1)" }}>
         A few more questions.
       </h2>
-      <p style={{ fontSize: 16, color: "var(--fg-2)", margin: "0 0 32px" }}>
+      <p style={{ fontSize: 16, color: "var(--fg-2)", margin: "0 0 28px" }}>
         This helps us match you to the right service.
       </p>
       <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
         {qs.map((q, qi) => (
           <div key={qi}>
-            <div style={{ fontFamily: "var(--font-sans)", fontSize: 18, fontWeight: 700, color: "var(--fg-1)", marginBottom: 14 }}>
+            <div style={{ fontFamily: "var(--font-sans)", fontSize: "clamp(15px, 3vw, 18px)", fontWeight: 700, color: "var(--fg-1)", marginBottom: 14 }}>
               {q.q}
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
@@ -205,7 +207,7 @@ function StepTwo({
                     key={opt}
                     onClick={() => onAnswer(qi, opt)}
                     style={{
-                      padding: "10px 18px",
+                      padding: "10px 16px",
                       borderRadius: 9999,
                       background: active ? "var(--uh-red)" : "#fff",
                       border: active ? "1px solid var(--uh-red)" : "1px solid var(--border-strong)",
@@ -248,18 +250,19 @@ function Results({
       <div style={{ fontFamily: "var(--font-sans)", fontWeight: 800, fontSize: 11, letterSpacing: "0.14em", color: "var(--uh-red)", marginBottom: 12, textTransform: "uppercase" }}>
         Step 3
       </div>
-      <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 38, letterSpacing: "-0.02em", margin: "0 0 8px", lineHeight: 1.1, color: "var(--fg-1)" }}>
+      <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "clamp(24px, 5vw, 38px)", letterSpacing: "-0.02em", margin: "0 0 8px", lineHeight: 1.1, color: "var(--fg-1)" }}>
         Here's what we recommend for you.
       </h2>
-      <p style={{ fontSize: 16, color: "var(--fg-2)", margin: "0 0 32px" }}>
+      <p style={{ fontSize: 16, color: "var(--fg-2)", margin: "0 0 28px" }}>
         {isCrisis
           ? "If you're in immediate danger, please call now."
           : "Based on what you shared, these UH services match."}
       </p>
+      {/* auto-fit naturally collapses to 1 col on mobile */}
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+          gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
           gap: 16,
           marginBottom: 28,
         }}
@@ -313,24 +316,27 @@ function ContactModal({ onClose }: { onClose: () => void }) {
         inset: 0,
         background: "rgba(10,10,10,0.55)",
         display: "flex",
-        alignItems: "center",
+        alignItems: "flex-end",
         justifyContent: "center",
         zIndex: 100,
-        padding: 20,
+        padding: 0,
         animation: "fade 200ms",
       }}
     >
+      {/* modal-inner handles responsive padding */}
       <div
         onClick={(e) => e.stopPropagation()}
+        className="modal-inner"
         style={{
           background: "#fff",
-          borderRadius: 8,
-          padding: "36px 36px 32px",
-          maxWidth: 480,
+          borderRadius: "8px 8px 0 0",
+          maxWidth: 520,
           width: "100%",
           position: "relative",
           boxShadow: "var(--shadow-xl)",
           animation: "fadeUp 280ms cubic-bezier(.16,1,.3,1)",
+          maxHeight: "90vh",
+          overflowY: "auto",
         }}
       >
         <button
@@ -384,7 +390,7 @@ function ContactModal({ onClose }: { onClose: () => void }) {
               <textarea
                 value={form.need}
                 onChange={(e) => setForm({ ...form, need: e.target.value })}
-                style={{ fontFamily: "var(--font-sans)", fontSize: 15, padding: "11px 13px", border: "1px solid var(--border-strong)", borderRadius: 4, background: "#fff", outline: "none", minHeight: 100, resize: "vertical", transition: "all 140ms" }}
+                style={{ fontFamily: "var(--font-sans)", fontSize: 15, padding: "11px 13px", border: "1px solid var(--border-strong)", borderRadius: 4, background: "#fff", outline: "none", minHeight: 90, resize: "vertical", transition: "all 140ms" }}
               />
             </div>
             <button
@@ -439,19 +445,20 @@ function Footer({
         display: "flex",
         justifyContent: "space-between",
         alignItems: "center",
+        gap: 12,
       }}
     >
       {back ? (
         <button
           onClick={back}
-          style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "transparent", border: 0, color: "var(--fg-2)", padding: "10px 14px", borderRadius: 4, fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 13, cursor: "pointer" }}
+          style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "transparent", border: 0, color: "var(--fg-2)", padding: "10px 14px", borderRadius: 4, fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 13, cursor: "pointer", flexShrink: 0 }}
         >
           <Icon name="ArrowLeft" size={14} /> Back
         </button>
       ) : (
         <span />
       )}
-      <div style={{ display: "flex", gap: 10 }}>
+      <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "flex-end" }}>
         {restart && (
           <button
             onClick={restart}
@@ -493,22 +500,24 @@ function Welcome({ onStart, onSkip }: { onStart: () => void; onSkip: () => void 
   const [startHover, setStartHover] = useState(false);
 
   return (
+    /* welcome-shell handles responsive padding */
     <main
+      className="welcome-shell"
       style={{
         minHeight: "calc(100vh - 64px)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        padding: "48px 24px",
         background: "var(--neutral-50)",
       }}
     >
+      {/* welcome-card handles responsive inner padding */}
       <div
+        className="welcome-card"
         style={{
           background: "#fff",
           border: "1px solid var(--border)",
           borderRadius: 12,
-          padding: "56px 48px",
           textAlign: "center",
           maxWidth: 540,
           width: "100%",
@@ -519,17 +528,17 @@ function Welcome({ onStart, onSkip }: { onStart: () => void; onSkip: () => void 
         <Image
           src="/uh-interlocking-logo.png"
           alt="University of Houston"
-          width={64}
-          height={64}
+          width={56}
+          height={56}
           style={{ marginBottom: 20 }}
         />
         <div style={{ fontFamily: "var(--font-sans)", fontWeight: 800, fontSize: 11, letterSpacing: "0.14em", color: "var(--uh-red)", marginBottom: 16, textTransform: "uppercase" }}>
           Recommendation 03 · Integrated Hub
         </div>
-        <h1 style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 40, letterSpacing: "-0.025em", lineHeight: 1.1, margin: "0 0 14px", color: "var(--fg-1)" }}>
+        <h1 style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "clamp(26px, 6vw, 40px)", letterSpacing: "-0.025em", lineHeight: 1.1, margin: "0 0 14px", color: "var(--fg-1)" }}>
           Welcome to the UH Wellness Hub.
         </h1>
-        <p style={{ fontSize: 17, color: "var(--fg-2)", margin: "0 0 32px" }}>
+        <p style={{ fontSize: "clamp(14px, 3vw, 17px)", color: "var(--fg-2)", margin: "0 0 32px" }}>
           Let's find you the right support.
         </p>
         <button
@@ -583,13 +592,14 @@ export default function IntakeFlow() {
     return (
       <Welcome
         onStart={() => goto(1)}
-        onSkip={() => window.location.href = "/rec-1"}
+        onSkip={() => { window.location.href = "/rec-1"; }}
       />
     );
   }
 
   return (
-    <main style={{ maxWidth: 880, margin: "0 auto", padding: "32px 24px 96px" }}>
+    /* intake-shell handles max-width, margin, and responsive padding */
+    <main className="intake-shell">
       <Progress step={step} total={3} />
       <div style={{ position: "relative", overflow: "hidden" }}>
         <div

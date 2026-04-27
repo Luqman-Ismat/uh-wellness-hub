@@ -19,7 +19,11 @@ export default function Portal() {
   }, [query, category]);
 
   return (
-    <main style={{ maxWidth: 1200, margin: "0 auto", padding: "48px 24px 96px" }}>
+    /* page-pad handles responsive left/right padding */
+    <main
+      className="page-pad"
+      style={{ maxWidth: 1200, margin: "0 auto", paddingTop: 48, paddingBottom: 96 }}
+    >
       <header style={{ marginBottom: 32 }}>
         <div
           style={{
@@ -38,7 +42,7 @@ export default function Portal() {
           style={{
             fontFamily: "var(--font-display)",
             fontWeight: 700,
-            fontSize: "clamp(36px, 4.5vw, 52px)",
+            fontSize: "clamp(28px, 4.5vw, 52px)",
             letterSpacing: "-0.025em",
             lineHeight: 1.05,
             margin: "0 0 14px",
@@ -47,7 +51,7 @@ export default function Portal() {
         >
           Wellness resources, all in one place.
         </h1>
-        <p style={{ fontSize: 17, color: "var(--fg-2)", maxWidth: 700, lineHeight: 1.5, margin: 0 }}>
+        <p style={{ fontSize: "clamp(14px, 2vw, 17px)", color: "var(--fg-2)", maxWidth: 700, lineHeight: 1.5, margin: 0 }}>
           Twenty UH-supported services across mental health, physical health, fitness, basic needs,
           academic support, and crisis response.
         </p>
@@ -97,13 +101,8 @@ export default function Portal() {
         </div>
       </div>
 
-      <section
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(3, 1fr)",
-          gap: 18,
-        }}
-      >
+      {/* grid-3 handles responsive columns */}
+      <section className="grid-3" style={{ gap: 18 }}>
         {filtered.map((r, i) => (
           <div
             key={r.id}

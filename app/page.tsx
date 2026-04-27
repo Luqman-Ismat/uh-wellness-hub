@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Icon from "@/components/Icon";
 
@@ -44,13 +43,13 @@ function TierCard({ tier, index }: { tier: (typeof tiers)[number]; index: number
         overflow: "hidden",
         display: "flex",
         flexDirection: "column",
-        minHeight: 280,
+        minHeight: 260,
         transition: "all 220ms cubic-bezier(.16,1,.3,1)",
         transform: hover ? "translateY(-4px)" : "none",
         animation: `fadeUp 480ms cubic-bezier(.16,1,.3,1) ${index * 80}ms backwards`,
       }}
     >
-      {/* Top bar */}
+      {/* Red top bar */}
       <div
         style={{
           position: "absolute",
@@ -159,8 +158,12 @@ export default function LandingPage() {
   return (
     <>
       <Navbar showBack={false} />
-      <main style={{ maxWidth: 1200, margin: "0 auto", padding: "64px 24px 96px" }}>
-        <section style={{ textAlign: "center", marginBottom: 56 }}>
+      {/* page-pad handles responsive left/right padding */}
+      <main
+        className="page-pad"
+        style={{ maxWidth: 1200, margin: "0 auto", paddingTop: 48, paddingBottom: 72 }}
+      >
+        <section style={{ textAlign: "center", marginBottom: 48 }}>
           <div
             style={{
               fontFamily: "var(--font-sans)",
@@ -178,7 +181,7 @@ export default function LandingPage() {
             style={{
               fontFamily: "var(--font-display)",
               fontWeight: 700,
-              fontSize: "clamp(40px, 5vw, 64px)",
+              fontSize: "clamp(36px, 5vw, 64px)",
               letterSpacing: "-0.025em",
               lineHeight: 1.05,
               margin: "0 0 16px",
@@ -189,7 +192,7 @@ export default function LandingPage() {
           </h1>
           <p
             style={{
-              fontSize: 18,
+              fontSize: "clamp(15px, 2.5vw, 18px)",
               color: "var(--fg-2)",
               maxWidth: 560,
               margin: "0 auto",
@@ -200,13 +203,10 @@ export default function LandingPage() {
           </p>
         </section>
 
+        {/* grid-3 handles responsive columns */}
         <section
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(3, 1fr)",
-            gap: 20,
-            marginBottom: 48,
-          }}
+          className="grid-3"
+          style={{ gap: 20, marginBottom: 48 }}
         >
           {tiers.map((t, i) => (
             <TierCard key={t.route} tier={t} index={i} />

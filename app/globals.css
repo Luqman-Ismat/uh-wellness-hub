@@ -198,3 +198,57 @@ a {
   from { opacity: 0; }
   to   { opacity: 1; }
 }
+
+/* ==================== RESPONSIVE UTILITIES ==================== */
+
+/* Horizontal page padding — set left/right only so top/bottom can stay inline */
+.page-pad   { padding-left: 24px; padding-right: 24px; }
+.nav-pad    { padding-left: 24px; padding-right: 24px; }
+
+/* Responsive grids — set display + columns only; gap/margin stay inline */
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); }
+.grid-intake { display: grid; grid-template-columns: repeat(3, 1fr); }
+
+/* Welcome screen shell */
+.welcome-shell { padding: 48px 24px; }
+
+/* Welcome card */
+.welcome-card { padding: 56px 48px; }
+
+/* Intake flow main shell */
+.intake-shell {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 32px 24px 96px;
+}
+
+/* Contact modal inner */
+.modal-inner { padding: 36px 36px 32px; }
+
+/* ── Tablet (768px–1023px) ── */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .grid-3     { grid-template-columns: repeat(2, 1fr); }
+  .grid-4     { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ── Mobile (< 768px) ── */
+@media (max-width: 767px) {
+  .page-pad   { padding-left: 16px; padding-right: 16px; }
+  .nav-pad    { padding-left: 16px; padding-right: 16px; }
+
+  .grid-3     { grid-template-columns: 1fr; }
+  .grid-4     { grid-template-columns: repeat(2, 1fr); }
+  .grid-intake { grid-template-columns: repeat(2, 1fr); }
+
+  /* Navbar: hide wordmark text + separator on small screens */
+  .nav-wordmark { display: none; }
+  .nav-sep      { display: none; }
+  /* Back button: show only the arrow on small screens */
+  .back-label   { display: none; }
+
+  .welcome-shell { padding: 24px 16px; }
+  .welcome-card  { padding: 36px 20px; }
+  .intake-shell  { padding: 24px 16px 64px; }
+  .modal-inner   { padding: 28px 20px 24px; }
+}

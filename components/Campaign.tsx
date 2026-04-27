@@ -14,7 +14,7 @@ function StatCard({ num, label }: { num: string; label: string }) {
         background: "#fff",
         border: "1px solid var(--border)",
         borderRadius: 4,
-        padding: "32px 24px",
+        padding: "28px 24px",
         boxShadow: "var(--shadow-sm)",
       }}
     >
@@ -23,7 +23,7 @@ function StatCard({ num, label }: { num: string; label: string }) {
           fontFamily: "var(--font-mono)",
           fontWeight: 600,
           color: "var(--uh-red)",
-          fontSize: 56,
+          fontSize: "clamp(40px, 8vw, 56px)",
           lineHeight: 1,
           letterSpacing: "-0.02em",
           fontVariantNumeric: "tabular-nums",
@@ -58,18 +58,20 @@ export default function Campaign() {
 
   return (
     <main>
-      {/* HERO */}
+      {/* HERO — page-pad for responsive horizontal padding */}
       <section
+        className="page-pad"
         style={{
           background: "var(--uh-red)",
           color: "#fff",
-          padding: "88px 24px 96px",
+          paddingTop: "clamp(52px, 8vw, 88px)",
+          paddingBottom: "clamp(52px, 9vw, 96px)",
           textAlign: "center",
           position: "relative",
           overflow: "hidden",
         }}
       >
-        {/* Watermark logo */}
+        {/* Watermark */}
         <div
           style={{
             position: "absolute",
@@ -114,7 +116,7 @@ export default function Campaign() {
             style={{
               fontFamily: "var(--font-display)",
               fontWeight: 700,
-              fontSize: "clamp(56px, 8vw, 96px)",
+              fontSize: "clamp(48px, 8vw, 96px)",
               lineHeight: 0.95,
               letterSpacing: "-0.03em",
               margin: "0 0 20px",
@@ -124,7 +126,7 @@ export default function Campaign() {
           </h1>
           <p
             style={{
-              fontSize: 20,
+              fontSize: "clamp(16px, 2.5vw, 20px)",
               color: "rgba(255,255,255,0.92)",
               lineHeight: 1.45,
               margin: "0 auto 36px",
@@ -160,10 +162,12 @@ export default function Campaign() {
       </section>
 
       {/* STATS */}
-      <section style={{ maxWidth: 1200, margin: "0 auto", padding: "72px 24px 16px" }}>
-        <div
-          style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 18 }}
-        >
+      <section
+        className="page-pad"
+        style={{ maxWidth: 1200, margin: "0 auto", paddingTop: 64, paddingBottom: 16 }}
+      >
+        {/* grid-3 handles responsive columns */}
+        <div className="grid-3" style={{ gap: 18 }}>
           <StatCard num="43%" label="of students unaware resources exist" />
           <StatCard num="41%" label="have ever used a UH wellness resource" />
           <StatCard num="93%" label="say wellness resources are important for their success" />
@@ -182,7 +186,10 @@ export default function Campaign() {
       </section>
 
       {/* EVENTS */}
-      <section style={{ maxWidth: 1200, margin: "0 auto", padding: "72px 24px 48px" }}>
+      <section
+        className="page-pad"
+        style={{ maxWidth: 1200, margin: "0 auto", paddingTop: 64, paddingBottom: 48 }}
+      >
         <div style={{ marginBottom: 28 }}>
           <div
             style={{
@@ -201,7 +208,7 @@ export default function Campaign() {
             style={{
               fontFamily: "var(--font-display)",
               fontWeight: 700,
-              fontSize: 36,
+              fontSize: "clamp(22px, 4vw, 36px)",
               letterSpacing: "-0.02em",
               margin: 0,
               color: "var(--fg-1)",
@@ -210,9 +217,8 @@ export default function Campaign() {
             Wellness events on campus
           </h2>
         </div>
-        <div
-          style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 16 }}
-        >
+        {/* grid-4 handles responsive columns */}
+        <div className="grid-4" style={{ gap: 16 }}>
           {UH_EVENTS.map((ev, i) => (
             <article
               key={i}
@@ -248,7 +254,8 @@ export default function Campaign() {
       {/* RESOURCE GRID */}
       <section
         ref={gridRef}
-        style={{ maxWidth: 1200, margin: "0 auto", padding: "48px 24px 96px" }}
+        className="page-pad"
+        style={{ maxWidth: 1200, margin: "0 auto", paddingTop: 48, paddingBottom: 96 }}
       >
         <div style={{ marginBottom: 24 }}>
           <div
@@ -268,7 +275,7 @@ export default function Campaign() {
             style={{
               fontFamily: "var(--font-display)",
               fontWeight: 700,
-              fontSize: 36,
+              fontSize: "clamp(22px, 4vw, 36px)",
               letterSpacing: "-0.02em",
               margin: 0,
               color: "var(--fg-1)",
@@ -283,14 +290,8 @@ export default function Campaign() {
           category={category}
           onCategoryChange={setCategory}
         />
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(3, 1fr)",
-            gap: 18,
-            marginTop: 28,
-          }}
-        >
+        {/* grid-3 handles responsive columns */}
+        <div className="grid-3" style={{ gap: 18, marginTop: 28 }}>
           {filtered.map((r, i) => (
             <div
               key={r.id}
@@ -304,10 +305,12 @@ export default function Campaign() {
 
       {/* SOCIAL */}
       <section
+        className="page-pad"
         style={{
           maxWidth: 1200,
           margin: "0 auto",
-          padding: "24px 24px 48px",
+          paddingTop: 24,
+          paddingBottom: 48,
           textAlign: "center",
         }}
       >
@@ -324,7 +327,7 @@ export default function Campaign() {
         >
           Follow
         </div>
-        <div style={{ display: "flex", justifyContent: "center", gap: 12 }}>
+        <div style={{ display: "flex", justifyContent: "center", gap: 12, flexWrap: "wrap" }}>
           <a
             href="#"
             style={{
@@ -364,14 +367,17 @@ export default function Campaign() {
       </section>
 
       <footer
+        className="page-pad"
         style={{
           borderTop: "1px solid var(--border)",
-          padding: "28px 24px",
+          paddingTop: 28,
+          paddingBottom: 28,
           textAlign: "center",
           fontSize: 13,
           color: "var(--fg-3)",
           display: "flex",
           justifyContent: "center",
+          flexWrap: "wrap",
           gap: 10,
         }}
       >

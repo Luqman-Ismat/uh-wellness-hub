@@ -24,12 +24,13 @@ export default function Navbar({ showBack = true }: NavbarProps) {
         boxShadow: "0 1px 0 rgba(0,0,0,0.06)",
       }}
     >
+      {/* nav-pad handles responsive left/right padding */}
       <div
+        className="nav-pad"
         style={{
           maxWidth: 1200,
           margin: "0 auto",
           height: "100%",
-          padding: "0 24px",
           display: "flex",
           alignItems: "center",
           gap: 16,
@@ -43,6 +44,7 @@ export default function Navbar({ showBack = true }: NavbarProps) {
             gap: 14,
             textDecoration: "none",
             color: "inherit",
+            flexShrink: 0,
           }}
         >
           <Image
@@ -52,14 +54,14 @@ export default function Navbar({ showBack = true }: NavbarProps) {
             height={36}
             style={{ filter: "brightness(0) invert(1)", height: 36, width: "auto" }}
           />
+          {/* Hidden on mobile via .nav-sep */}
           <div
-            style={{
-              width: 1,
-              height: 26,
-              background: "rgba(255,255,255,0.35)",
-            }}
+            className="nav-sep"
+            style={{ width: 1, height: 26, background: "rgba(255,255,255,0.35)" }}
           />
+          {/* Hidden on mobile via .nav-wordmark */}
           <span
+            className="nav-wordmark"
             style={{
               fontFamily: "var(--font-display)",
               fontWeight: 700,
@@ -91,12 +93,14 @@ export default function Navbar({ showBack = true }: NavbarProps) {
               transition: "color 140ms",
               whiteSpace: "nowrap",
               textDecoration: "none",
+              flexShrink: 0,
             }}
             onMouseEnter={() => setBackHover(true)}
             onMouseLeave={() => setBackHover(false)}
           >
             <Icon name="ArrowLeft" size={16} />
-            <span>Back to landing</span>
+            {/* Hidden on mobile via .back-label — arrow alone remains a tap target */}
+            <span className="back-label">Back to landing</span>
           </Link>
         )}
       </div>
