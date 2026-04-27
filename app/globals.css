@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =====================================================================
+   UH Wellness Hub — Design Tokens
+   Built on University of Houston brand standards (Cougar Red #C8102E)
+   ===================================================================== */
+
+:root {
+  /* ==================== CORE BRAND PALETTE ==================== */
+  --uh-red:           #C8102E;
+  --uh-red-700:       #A00C24;
+  --uh-red-800:       #7A0B1D;
+  --uh-red-300:       #E86072;
+  --uh-red-100:       #FBE1E5;
+  --uh-red-50:        #FDF2F4;
+
+  --uh-white:         #FFFFFF;
+  --uh-black:         #000000;
+
+  /* ==================== NEUTRAL SCALE ==================== */
+  --neutral-0:        #FFFFFF;
+  --neutral-50:       #FAFAFA;
+  --neutral-100:      #F5F5F5;
+  --neutral-200:      #E8E8E8;
+  --neutral-300:      #D4D4D4;
+  --neutral-400:      #A3A3A3;
+  --neutral-500:      #737373;
+  --neutral-600:      #525252;
+  --neutral-700:      #2E2E2E;
+  --neutral-800:      #1A1A1A;
+  --neutral-900:      #0A0A0A;
+
+  /* ==================== CATEGORY ACCENTS ==================== */
+  --cat-mental:       #6B4F8E;
+  --cat-physical:     #2E7D6B;
+  --cat-fitness:      #D87706;
+  --cat-basic:        #2B6CB0;
+  --cat-academic:     #8B5A2B;
+  --cat-crisis:       #C8102E;
+
+  /* Status */
+  --status-success:   #1F7A47;
+  --status-warning:   #B45309;
+  --status-error:     #B81325;
+  --status-info:      #1E4D8C;
+
+  /* ==================== SURFACE TOKENS ==================== */
+  --bg:               var(--neutral-0);
+  --bg-subtle:        var(--neutral-50);
+  --bg-muted:         var(--neutral-100);
+  --bg-inverse:       var(--neutral-900);
+  --bg-brand:         var(--uh-red);
+  --bg-brand-soft:    var(--uh-red-50);
+
+  --fg:               var(--neutral-900);
+  --fg-1:             var(--neutral-900);
+  --fg-2:             var(--neutral-700);
+  --fg-3:             var(--neutral-500);
+  --fg-muted:         var(--neutral-400);
+  --fg-on-brand:      var(--uh-white);
+  --fg-on-dark:       var(--uh-white);
+  --fg-link:          var(--uh-red);
+  --fg-link-hover:    var(--uh-red-700);
+
+  --border:           var(--neutral-200);
+  --border-strong:    var(--neutral-300);
+  --border-brand:     var(--uh-red);
+  --border-focus:     var(--uh-red);
+
+  /* ==================== TYPOGRAPHY ==================== */
+  --font-serif:       'Crimson Text', 'Georgia', 'Times New Roman', serif;
+  --font-sans:        'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono:        'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+  --font-display:     'Crimson Text', 'Georgia', serif;
+
+  --fs-display:       clamp(48px, 6vw, 88px);
+  --fs-h1:            44px;
+  --fs-h2:            32px;
+  --fs-h3:            24px;
+  --fs-h4:            20px;
+  --fs-lg:            18px;
+  --fs-md:            16px;
+  --fs-sm:            14px;
+  --fs-xs:            12px;
+  --fs-caps:          11px;
+
+  --lh-tight:         1.05;
+  --lh-snug:          1.2;
+  --lh-normal:        1.45;
+  --lh-relaxed:       1.6;
+
+  --fw-regular:       400;
+  --fw-medium:        500;
+  --fw-semibold:      600;
+  --fw-bold:          700;
+  --fw-black:         800;
+
+  --tracking-tight:   -0.02em;
+  --tracking-normal:  0;
+  --tracking-wide:    0.02em;
+  --tracking-caps:    0.14em;
+
+  /* ==================== SPACING ==================== */
+  --space-1:          4px;
+  --space-2:          8px;
+  --space-3:          12px;
+  --space-4:          16px;
+  --space-5:          20px;
+  --space-6:          24px;
+  --space-8:          32px;
+  --space-10:         40px;
+  --space-12:         48px;
+  --space-16:         64px;
+  --space-20:         80px;
+  --space-24:         96px;
+
+  /* ==================== RADII ==================== */
+  --radius-none:      0;
+  --radius-sm:        2px;
+  --radius-md:        4px;
+  --radius-lg:        8px;
+  --radius-xl:        12px;
+  --radius-pill:      9999px;
+
+  /* ==================== ELEVATION ==================== */
+  --shadow-xs:        0 1px 2px rgba(10, 10, 10, 0.04);
+  --shadow-sm:        0 1px 3px rgba(10, 10, 10, 0.06), 0 1px 2px rgba(10, 10, 10, 0.04);
+  --shadow-md:        0 4px 12px rgba(10, 10, 10, 0.06), 0 2px 4px rgba(10, 10, 10, 0.04);
+  --shadow-lg:        0 12px 28px rgba(10, 10, 10, 0.08), 0 4px 10px rgba(10, 10, 10, 0.04);
+  --shadow-xl:        0 24px 48px rgba(10, 10, 10, 0.10), 0 8px 16px rgba(10, 10, 10, 0.04);
+  --shadow-brand:     0 8px 24px rgba(200, 16, 46, 0.18);
+  --shadow-focus:     0 0 0 3px rgba(200, 16, 46, 0.25);
+
+  /* ==================== MOTION ==================== */
+  --ease-standard:    cubic-bezier(0.2, 0.0, 0.0, 1.0);
+  --ease-emphasized:  cubic-bezier(0.2, 0.0, 0.0, 1.2);
+  --ease-out:         cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out:      cubic-bezier(0.65, 0, 0.35, 1);
+
+  --dur-instant:      80ms;
+  --dur-fast:         140ms;
+  --dur-base:         220ms;
+  --dur-slow:         360ms;
+  --dur-slower:       560ms;
+
+  /* ==================== LAYOUT ==================== */
+  --container:        1200px;
+  --container-narrow: 880px;
+  --header-h:         64px;
+}
+
+/* ==================== BASE ==================== */
+html {
+  font-family: var(--font-sans);
+  color: var(--fg);
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  line-height: var(--lh-normal);
+  -webkit-font-smoothing: antialiased;
+  background: var(--bg);
+  color: var(--fg-1);
+}
+
+* { box-sizing: border-box; }
+
+a {
+  color: var(--fg-link);
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--uh-red);
+  color: var(--uh-white);
+}
+
+/* ==================== KEYFRAMES ==================== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInR {
+  from { opacity: 0; transform: translateX(32px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInL {
+  from { opacity: 0; transform: translateX(-32px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
